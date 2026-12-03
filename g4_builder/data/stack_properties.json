@@ -1,22 +1,26 @@
 {
   "aa": {
-    "rise": 3.4,
-    "twist_RH": 25,
-    "twist_LH": -25
+    "rise_RH": 3.47,
+    "rise_LH": 3.33,
+    "twist_RH": 27.5,
+    "twist_LH": -27.5
   },
   "as": {
-    "rise": 3.4,
-    "twist_RH": 25,
-    "twist_LH": -25
+    "rise_RH": 3.42,
+    "rise_LH": 3.28,
+    "twist_RH": 40.0,
+    "twist_LH": -40.0
   },
   "sa": {
-    "rise": 3.4,
-    "twist_RH": 25,
-    "twist_LH": -25
+    "rise_RH": 3.59,
+    "rise_LH": 3.44,
+    "twist_RH": 10.5,
+    "twist_LH": -10.5
   },
   "ss": {
-    "rise": 3.4,
-    "twist_RH": 25,
-    "twist_LH": -25
+    "rise_RH": 3.45,
+    "rise_LH": 3.31,
+    "twist_RH": 27.7,
+    "twist_LH": -27.5
   }
 }

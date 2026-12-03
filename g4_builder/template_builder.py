@@ -17,12 +17,14 @@ def build_reference_template(polarity_pattern, helicity, layer_dir=None):
     layer_dir if supplied. Each layer must contain residues 1, 2, 3, 4
     with finite coordinates in the Z=0 plane.
 
-    For each adjacent pair, use its rise (angstroms) and twist_RH or twist_LH
-    (degrees) from data/stack_properties.json, read on each call. Twists are
-    signed rotations about the Z axis through the XY origin; positive angles
-    rotate counterclockwise when viewed from positive Z. Rise and twist
-    accumulate relative to the preceding layer. The bottom layer retains its
-    original coordinates at Z=0.
+    For each adjacent layer pair, select rise_RH and twist_RH for RH helicity,
+    or rise_LH and twist_LH for LH helicity, from data/stack_properties.json.
+    The file is read on each call. Rise is in angstroms and twist in degrees.
+
+    Twists are signed rotations about the Z axis through the XY origin;
+    positive angles rotate counterclockwise when viewed from positive Z.
+    Rise and twist accumulate relative to the preceding layer. The bottom
+    layer retains its original coordinates at Z=0.
 
     Group residues by their original number, ordered bottom to top within each
     group. For three layers, residues 1-3 come from original residue 1,
@@ -65,13 +67,14 @@ def build_reference_template(polarity_pattern, helicity, layer_dir=None):
     layers = []
     height = 0.0
     angle_degrees = 0.0
+    rise_key = f"rise_{helicity}"
     twist_key = f"twist_{helicity}"
     for index, base in enumerate(polarity_pattern):
         if index > 0:
             # Each transform is relative to the previous layer, not the bottom.
             pair = polarity_pattern[index - 1:index + 1]
             settings = stack_properties[pair]
-            rise = float(settings["rise"])
+            rise = float(settings[rise_key])
             twist = float(settings[twist_key])
             if not np.isfinite([rise, twist]).all():
                 raise ValueError(

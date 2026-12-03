@@ -32,9 +32,15 @@ class ReferenceTemplateTests(unittest.TestCase):
         layers = data_path("reference_templates", "layers")
         original_bytes = {base: (layers / f"{base}.pdb").read_bytes() for base in "as"}
         templates = {base: read_pdb(layers / f"{base}.pdb") for base in "as"}
-        properties = {pair: {"rise": 2.1 + i, "twist_RH": 11 + 7 * i,
-                             "twist_LH": -13 - 9 * i}
-                      for i, pair in enumerate(("aa", "as", "sa", "ss"))}
+        properties = {
+            pair: {
+                "rise_RH": 2.1 + i,
+                "rise_LH": 3.2 + 0.5 * i,
+                "twist_RH": 11 + 7 * i,
+                "twist_LH": -13 - 9 * i,
+            }
+            for i, pair in enumerate(("aa", "as", "sa", "ss"))
+        }
         properties_path = self.root / "stack_properties.json"
         properties_path.write_text(json.dumps(properties))
         def resource(*parts):
@@ -57,7 +63,8 @@ class ReferenceTemplateTests(unittest.TestCase):
                                 c, s = np.cos(angle), np.sin(angle)
                                 transform = transform @ np.array([
                                     [c, -s, 0, 0], [s, c, 0, 0],
-                                    [0, 0, 1, pair["rise"]], [0, 0, 0, 1]])
+                                    [0, 0, 1, pair[f"rise_{helicity}"]],
+                                    [0, 0, 0, 1]])
                             for residue in range(1, 5):
                                 atoms = templates[base].loc[templates[base].res_seq.eq(residue)]
                                 number = (residue - 1) * len(pattern) + layer_index + 1
@@ -106,9 +113,11 @@ class ReferenceTemplateTests(unittest.TestCase):
         lines[0] = lines[0][:30] + f"{42.0:8.3f}" + lines[0][38:]
         path.write_text("".join(lines))
         expected = build_reference_template("saa", "RH", layer_dir=layers)
+        properties = json.loads(data_path("stack_properties.json").read_text())
+        angle = np.deg2rad(properties["sa"]["twist_RH"])
         self.assertEqual(expected.loc[expected.res_seq.eq(2), "x"].iloc[0],
-                         42.0 * np.cos(np.deg2rad(25))
-                         - read_pdb(path).y.iloc[0] * np.sin(np.deg2rad(25)))
+                         42.0 * np.cos(angle)
+                         - read_pdb(path).y.iloc[0] * np.sin(angle))
         c = config(self.root)
         strand = DNAStrandBuilder().build(c.sequence)
         refs = build_references("saa", "RH", strand, c.GT_resids,

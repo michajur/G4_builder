@@ -14,6 +14,8 @@ python -m pip install .
 
 For an editable installation, use `python -m pip install -e .` instead.
 
+**Optional dependency:** Biopython is required to run the [`get_core_params.ipynb`](notebooks/reference_parameters_derivation/get_core_params.ipynb) notebook used to derive G4 reference geometry parameters (`pip install biopython`). It is not required for installing or using G4 Builder itself.
+
 GROMACS must be installed separately and accessible as `gmx` (or through a path specified in the configuration). A **PLUMED-enabled GROMACS build** is required to run the steered MD simulation. Reference generation and PLUMED input preparation do not require GROMACS.
 
 Check the CLI installation with:
@@ -102,6 +104,8 @@ The `polarity_pattern` selects the predefined `a` or `s` tetrad geometry for eac
   <br>
   <em><strong>Figure 2.</strong> On the left: the <code>a</code> and <code>s</code> tetrad orientations and their arrangement within a stack. On the right: right-handed and left-handed G4 stacks.</em>
 </p>
+
+The G4 reference geometries are constructed using inter-tetrad twist and rise parameters derived from experimentally determined G4 structures. Mean values were calculated for different tetrad stacking arrangements and helicities, with approximations introduced where experimental data were insufficient. The parameter derivation, underlying structural data, and assumptions are documented in [`get_core_params.ipynb`](notebooks/reference_parameters_derivation/get_core_params.ipynb).
 
 **Force-field selection:** The example uses menu number `4`, which is *not* portable across GROMACS installations. Replace it with a force field available in your installation; a GROMACS short name can be used instead of a number.
 
